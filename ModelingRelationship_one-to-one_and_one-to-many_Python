@@ -1,0 +1,33 @@
+class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.happiness = 50   # start at 50, like a stat bar
+
+class PetOwner:
+    def __init__(self, name):
+        self.name = name
+        self.pets = []
+
+    def adopt_pet(self, pet):
+        self.pets.append(pet)
+
+    def feed_pet(self, index):
+        pet = self.pets[index]
+        print("Feeding", pet.name + '!')
+        print("Happiness Before:", pet.happiness)
+        pet.happiness += 10
+        print("Happiness After:", pet.happiness)
+
+# --- create objects and link them ---
+owner = PetOwner("Sergio")
+pet1 = Pet("Luna")
+pet2 = Pet("Buddy")
+
+owner.adopt_pet(pet1)
+owner.adopt_pet(pet2)
+
+print(owner.name, "owns:")
+print(owner.pets[0].name)
+print(owner.pets[1].name)
+print("----------------")
+owner.feed_pet(0)
